@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نئون کراس — کازینو مرغ سایبرپانک</title>
+
+  <!-- PixiJS v7 — advanced canvas rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@7/dist/pixi.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="ui-root">
+
+    <!-- ── Top HUD ────────────────────────────────────────────── -->
+    <header id="hud-top">
+      <div class="hud-logo">
+        <span class="logo-icon">🐔</span>
+        <span class="logo-text">NEON<em>CROSS</em></span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-chip">
+          <span class="stat-label">موجودی</span>
+          <span class="stat-value" id="val-balance">۱٬۰۰۰</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">ضریب</span>
+          <span class="stat-value" id="val-mult">۱.۰۰×</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">مبلغ برداشت</span>
+          <span class="stat-value" id="val-win">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Canvas mount ───────────────────────────────────────── -->
+    <div id="canvas-wrap"></div>
+
+    <!-- ── Bottom controls ────────────────────────────────────── -->
+    <footer id="controls">
+
+      <div id="bet-row">
+        <button class="ctrl-btn ghost" id="btn-min">MIN</button>
+        <button class="ctrl-btn ghost" id="btn-half">½</button>
+        <div class="bet-input-wrap">
+          <span class="bet-prefix">◈</span>
+          <input id="bet-input" type="number" min="1" step="1" value="10" inputmode="decimal" />
+        </div>
+        <button class="ctrl-btn ghost" id="btn-double">2×</button>
+        <button class="ctrl-btn ghost" id="btn-max">MAX</button>
+      </div>
+
+      <div id="diff-row">
+        <button class="diff-btn active" data-diff="easy">آسان</button>
+        <button class="diff-btn" data-diff="medium">متوسط</button>
+        <button class="diff-btn" data-diff="hard">سخت</button>
+        <button class="diff-btn" data-diff="insane">جنون</button>
+      </div>
+
+      <div id="action-row">
+        <button class="ctrl-btn primary" id="btn-start">
+          <span class="btn-icon">⚡</span> شرط ببند
+        </button>
+        <button class="ctrl-btn gold hidden" id="btn-cashout">
+          <span class="btn-icon">💰</span>
+          <span id="cashout-label">برداشت</span>
+        </button>
+        <button class="ctrl-btn neon hidden" id="btn-go">
+          <span class="btn-icon">▶</span> رد شو
+        </button>
+      </div>
+
+      <div id="history-strip">
+        <span class="hist-label">دورهای اخیر</span>
+        <div id="history-pills"></div>
+      </div>
+
+    </footer>
+  </div>
+
+  <!-- CRT scanline overlay -->
+  <div id="scanlines" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- Result overlay -->
+  <div id="result-overlay" class="hidden">
+    <div id="result-card">
+      <div id="result-icon"></div>
+      <div id="result-title"></div>
+      <div id="result-sub"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
